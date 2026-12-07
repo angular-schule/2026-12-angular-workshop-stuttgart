@@ -9,5 +9,8 @@ import { RatingDisplay } from '../rating-display/rating-display';
   templateUrl: './book-card.html',
 })
 export class BookCard {
+  // hier fließen Daten hinein
+  // von der Elternkomponente
+  // von oben nach unten
   readonly book = input.required<Book>();
 }
