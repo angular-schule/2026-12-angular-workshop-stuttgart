@@ -1,6 +1,34 @@
 @let b = book();
 
-<h2>{{ b.title }}</h2>
-<p>{{ b.description }}</p>
+<article class="card border-0 shadow mb-4 overflow-hidden">
+  <div class="row g-0">
+    <!-- "Buchrücken" mit Preis -->
+    <div class="col-sm-3 col-lg-2 bg-primary bg-gradient text-white d-flex flex-sm-column align-items-center justify-content-between justify-content-sm-center gap-2 p-3">
+      <span class="display-4" aria-hidden="true">📖</span>
+      <span class="badge rounded-pill text-bg-light fs-5 shadow-sm">{{ b.price | currency: 'EUR' }}</span>
+    </div>
 
-<app-rating-display [rating]="b.rating" />
+    <div class="col-sm-9 col-lg-10 d-flex flex-column">
+      <div class="card-body">
+        <h2 class="card-title h4 text-primary fw-bold">{{ b.title }}</h2>
+
+        <ul class="list-inline mb-3" aria-label="Autoren">
+          @for (author of b.authors; track $index) {
+            <li class="list-inline-item badge rounded-pill bg-primary-subtle text-primary-emphasis mb-1">
+              {{ author }}
+            </li>
+          }
+        </ul>
+
+        <p class="card-text text-body-secondary border-start border-primary border-3 ps-3 mb-0">
+          {{ b.description }}
+        </p>
+      </div>
+
+      <div class="card-footer bg-body-tertiary d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <app-rating-display class="fw-semibold" [rating]="b.rating" />
+        <small class="text-body-secondary font-monospace">ISBN {{ b.isbn }}</small>
+      </div>
+    </div>
+  </div>
+</article>

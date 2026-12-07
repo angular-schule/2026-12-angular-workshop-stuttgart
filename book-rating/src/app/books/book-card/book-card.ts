@@ -1,9 +1,10 @@
+import { CurrencyPipe, JsonPipe } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { Book } from '../shared/book';
 import { RatingDisplay } from '../rating-display/rating-display';
 
 @Component({
-  imports: [RatingDisplay],
+  imports: [CurrencyPipe, RatingDisplay],
   selector: 'app-book-card',
   styleUrl: './book-card.scss',
   templateUrl: './book-card.html',
