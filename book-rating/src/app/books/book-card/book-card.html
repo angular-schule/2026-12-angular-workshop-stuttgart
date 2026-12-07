@@ -1,4 +1,6 @@
-<h2>{{ book().title }}</h2>
-<p>{{ book().description }}</p>
+@let b = book();
 
-<app-rating-display [rating]="book().rating" />
+<h2>{{ b.title }}</h2>
+<p>{{ b.description }}</p>
+
+<app-rating-display [rating]="b.rating" />
