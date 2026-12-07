@@ -7,3 +7,11 @@ import { Component } from '@angular/core';
   templateUrl: './dashboard-page.html',
 })
 export class DashboardPage {}
+
+
+/* TODO
+- Datenmodell
+- Daten
+- Signal für Bücher
+- anzeigen
+*/
