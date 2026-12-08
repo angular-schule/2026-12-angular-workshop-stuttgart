@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 
 @Component({
   imports: [],
@@ -8,4 +8,5 @@ import { Component, input } from '@angular/core';
 })
 export class RatingDisplay {
   readonly rating = input.required<number>();
+  protected readonly starsArray = computed(() => Array.from({ length: Math.max(this.rating(), 0) }))
 }

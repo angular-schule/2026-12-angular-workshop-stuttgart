@@ -1,1 +1,4 @@
 <p>Bewertung: {{ rating() }}</p>
+<span aria-label="Bewertung {{ rating() }} von 5" role="img">
+@for(star of starsArray(); track $index) {⭐️}
+</span>
