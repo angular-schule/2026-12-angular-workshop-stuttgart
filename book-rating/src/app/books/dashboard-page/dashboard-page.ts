@@ -1,7 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Book } from '../shared/book';
 import { BookCard } from '../book-card/book-card';
-import { BrowserModule } from '@angular/platform-browser';
+import { BookRatingHelper } from '../shared/book-rating-helper';
 
 @Component({
   imports: [BookCard],
@@ -11,6 +11,8 @@ import { BrowserModule } from '@angular/platform-browser';
 })
 export class DashboardPage {
   protected readonly books = signal<Book[]>([]);
+
+  #bookRatingHelper = inject(BookRatingHelper);
 
   constructor() {
     this.books.set([
@@ -58,25 +60,13 @@ export class DashboardPage {
   }
 
   doRateUp(book: Book) {
-    const ratedBook = {
-      ...book,
-      rating: book.rating + 1
-    };
-
+    const ratedBook = this.#bookRatingHelper.rateUp(book);
     this.#updateBookList(ratedBook);
   }
   
   doRateDown(book: Book) {
-    const ratedBook = {
-      ...book,
-      rating: book.rating - 1
-    };
-    
+    const ratedBook = this.#bookRatingHelper.rateDown(book);
     this.#updateBookList(ratedBook);
-
-    // [1,2,3,4,5,6].filter(e => e > 3) // [4, 5, 6]
-    // [1,2,3,4,5,6].map(e => e * 10) // [10, 20, 30, 40, 50, 60]
-
   }
 
   #updateBookList(ratedBook: Book) {
