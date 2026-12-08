@@ -1,5 +1,5 @@
 import { CurrencyPipe, JsonPipe } from '@angular/common';
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Book } from '../shared/book';
 import { RatingDisplay } from '../rating-display/rating-display';
 
@@ -14,4 +14,18 @@ export class BookCard {
   // von der Elternkomponente
   // von oben nach unten
   readonly book = input.required<Book>();
+
+  // hier fließen Daten hinaus
+  // zur Elternkomponente
+  // von unten nach oben
+  readonly rateUp = output<Book>();
+  readonly rateDown = output<Book>();
+
+  doRateUp() {
+    this.rateUp.emit(this.book());
+  }
+
+  doRateDown() {
+    this.rateDown.emit(this.book());
+  }
 }
