@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { Book } from '../shared/book';
 import { BookCard } from '../book-card/book-card';
+import { BrowserModule } from '@angular/platform-browser';
 
 @Component({
   imports: [BookCard],
@@ -57,11 +58,37 @@ export class DashboardPage {
   }
 
   doRateUp(book: Book) {
-    console.log('UP', book);
+    const ratedBook = {
+      ...book,
+      rating: book.rating + 1
+    };
+
+    this.#updateBookList(ratedBook);
   }
   
   doRateDown(book: Book) {
-    console.log('DOWN', book);
+    const ratedBook = {
+      ...book,
+      rating: book.rating - 1
+    };
+    
+    this.#updateBookList(ratedBook);
+
+    // [1,2,3,4,5,6].filter(e => e > 3) // [4, 5, 6]
+    // [1,2,3,4,5,6].map(e => e * 10) // [10, 20, 30, 40, 50, 60]
+
+  }
+
+  #updateBookList(ratedBook: Book) {
+    this.books.update(currentList => {
+      return currentList.map(b => {
+        if (b.isbn === ratedBook.isbn) {
+          return ratedBook;
+        } else {
+          return b;
+        }
+      });
+    });
   }
 }
 
