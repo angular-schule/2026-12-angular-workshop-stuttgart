@@ -23,6 +23,9 @@ export class BookCard {
 
   protected readonly authors = computed(() => this.book().authors.join(', '));
 
+  protected readonly rateUpDisabled = computed(() => this.book().rating >= 5);
+  protected readonly rateDownDisabled = computed(() => this.book().rating <= 1);
+
   doRateUp() {
     this.rateUp.emit(this.book());
   }
