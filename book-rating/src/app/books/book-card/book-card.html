@@ -33,6 +33,9 @@
       </div>
 
       <div class="card-footer bg-body-tertiary d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <!--<a routerLink="/books/dashboard">Details</a>-->
+        <a [routerLink]="['/books', 'details', b.isbn]">Details</a>
+
         <app-rating-display class="fw-semibold" [rating]="b.rating" />
         <small class="text-body-secondary font-monospace">ISBN {{ b.isbn }}</small>
       </div>
