@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, httpResource } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Book } from './book';
 import { Observable } from 'rxjs';
@@ -10,6 +10,13 @@ export class BookStore {
 
     getAll(): Observable<Book[]> {
         return this.#http.get<Book[]>(this.#apiURL + '/books');
+    }
+
+    getAllResource() {
+        return httpResource<Book[]>(
+            () => this.#apiURL + '/books',
+            { defaultValue: [] }
+        );
     }
 
     create(book: Book): Observable<Book> {

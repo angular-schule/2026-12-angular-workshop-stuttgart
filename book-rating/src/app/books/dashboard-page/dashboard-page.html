@@ -1,10 +1,20 @@
 <app-date-time-display />
 
-<p>Anzahl Bücher: {{ books().length }}</p>
+<button type="button" class="btn btn-red" (click)="books.reload()">Neuladen</button>
 
-@for(b of books(); track b.isbn) {
-    <app-book-card
-        [book]="b"
-        (rateUp)="doRateUp($event)"
-        (rateDown)="doRateDown($event)" />
+@if (books.isLoading()) {
+    <p aria-busy="true">Bücher werden geladen …</p>
+}
+
+<p>Status: {{ books.status() }}</p>
+
+@if (books.hasValue()) {
+    <p>Anzahl Bücher: {{ books.value().length }}</p>
+
+    @for(b of books.value(); track b.isbn) {
+        <app-book-card
+            [book]="b"
+            (rateUp)="doRateUp($event)"
+            (rateDown)="doRateDown($event)" />
+    }
 }
