@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { httpResource } from '@angular/common/http';
+import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Book } from '../shared/book';
 
 @Component({
   imports: [RouterLink],
@@ -7,4 +9,8 @@ import { RouterLink } from '@angular/router';
   styleUrl: './book-details-page.scss',
   templateUrl: './book-details-page.html',
 })
-export class BookDetailsPage {}
+export class BookDetailsPage {
+  readonly isbn = input.required<string>();
+
+  protected readonly book = httpResource<Book>(() => 'https://api.angular.schule/books/' + this.isbn())
+}
