@@ -1,5 +1,16 @@
 <main class="container">
   <h1>Book Rating</h1>
   <!--<app-counter />-->
-  <app-dashboard-page />
+  <!-- hier setzt der Router die geroutete Komponente ein -->
+  <router-outlet />
 </main>
+
+<!--
+TODO:
+- Root-URL /: Weiterleitung zu /books/dashboard
+- Fehlerseite
+- Links setzen
+  - BookCard => Detailseite
+  - Detailseite => Dashboard
+- Detailseite
+-->
