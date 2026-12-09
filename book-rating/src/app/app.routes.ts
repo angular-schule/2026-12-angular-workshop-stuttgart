@@ -8,5 +8,5 @@ export const routes: Routes = [
     ...booksRoutes,
     
     // Wildcard-Route: immer ganz unten!
-    { path: '**', component: NotFoundPage }
+    { path: '**', component: NotFoundPage, title: 'Fehler' }
 ];
