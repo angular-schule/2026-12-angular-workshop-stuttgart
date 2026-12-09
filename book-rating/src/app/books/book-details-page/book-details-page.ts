@@ -1,7 +1,8 @@
 import { httpResource } from '@angular/common/http';
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Book } from '../shared/book';
+import { BookStore } from '../shared/book-store';
 
 @Component({
   imports: [RouterLink],
@@ -10,7 +11,8 @@ import { Book } from '../shared/book';
   templateUrl: './book-details-page.html',
 })
 export class BookDetailsPage {
+  #bookStore = inject(BookStore);
   readonly isbn = input.required<string>();
 
-  protected readonly book = httpResource<Book>(() => 'https://api.angular.schule/books/' + this.isbn())
+  protected readonly book = this.#bookStore.getSingleResource(() => this.isbn());
 }

@@ -1,5 +1,5 @@
 import { HttpClient, httpResource } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
+import { inject, Service, Signal } from '@angular/core';
 import { Book } from './book';
 import { Observable } from 'rxjs';
 
@@ -17,6 +17,10 @@ export class BookStore {
             () => this.#apiURL + '/books',
             { defaultValue: [] }
         );
+    }
+
+    getSingleResource(isbn: () => string) {
+        return httpResource<Book>(() => this.#apiURL + '/books/' + isbn());
     }
 
     create(book: Book): Observable<Book> {
