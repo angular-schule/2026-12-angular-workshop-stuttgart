@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Counter } from './counter/counter';
 
 @Component({
   // alles was wir im Template (!) dieser Komponente nutzen wollen
-  imports: [RouterOutlet, Counter],
+  imports: [RouterOutlet, Counter, RouterLink, RouterLinkActive],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

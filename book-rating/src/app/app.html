@@ -1,5 +1,11 @@
 <main class="container">
   <h1>Book Rating</h1>
+
+  <nav>
+    <a [routerLink]="['/books', 'dashboard']" class="me-2" routerLinkActive="active">Dashboard</a>
+    <a [routerLink]="['/books', 'create']" routerLinkActive="active">Buch erstellen</a>
+  </nav>
+
   <!--<app-counter />-->
   <!-- hier setzt der Router die geroutete Komponente ein -->
   <router-outlet />
