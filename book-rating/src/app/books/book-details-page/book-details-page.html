@@ -1,13 +1,83 @@
-<p>ISBN: {{ isbn() }}</p>
+<main class="container py-4">
+  <nav aria-label="Brotkrümelnavigation">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a [routerLink]="['/books', 'dashboard']">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Buchdetails</li>
+    </ol>
+  </nav>
 
-@if (book.hasValue()) {
-    <h2>{{ book.value().title }}</h2>
-    <p>{{ book.value().description }}</p>
+  @if (book.isLoading()) {
+    <div class="d-flex align-items-center gap-3 p-5 justify-content-center" role="status">
+      <div class="spinner-border text-primary" aria-hidden="true"></div>
+      <span>Buch wird geladen …</span>
+    </div>
+  } @else if (book.error()) {
+    <div class="alert alert-danger d-flex flex-wrap align-items-center justify-content-between gap-2" role="alert">
+      <span>Das Buch mit der ISBN <span class="font-monospace">{{ isbn() }}</span> konnte nicht geladen werden.</span>
+      <button type="button" class="btn btn-outline-danger btn-sm" (click)="book.reload()">Erneut versuchen</button>
+    </div>
+  } @else if (book.hasValue()) {
+    @let b = book.value();
 
-    <img [src]="book.value().firstThumbnailUrl" alt="Buchcover">
-}
+    <article class="card border-0 shadow-lg overflow-hidden" aria-labelledby="book-title">
+      <div class="row g-0">
+        <div class="col-md-4 col-lg-3 bg-primary bg-gradient d-flex flex-column align-items-center justify-content-center gap-3 p-4">
+          @if (b.firstThumbnailUrl) {
+            <img [src]="b.firstThumbnailUrl" alt="Buchcover von „{{ b.title }}“"
+              class="img-fluid rounded shadow" style="max-height: 360px">
+          } @else {
+            <span class="display-1" role="img" aria-label="Kein Buchcover vorhanden">📖</span>
+          }
+          <span class="badge rounded-pill text-bg-light fs-4 shadow-sm">{{ b.price | currency: 'EUR' }}</span>
+        </div>
 
-<hr>
+        <div class="col-md-8 col-lg-9">
+          <div class="card-body p-4 p-lg-5">
+            <h1 id="book-title" class="display-6 fw-bold text-primary mb-3">{{ b.title }}</h1>
 
-<a [routerLink]="['/books', 'dashboard']">Zum Dashboard</a><br>
-<a [routerLink]="['/books', 'details', '9783988890641']">Zum Angular-Buch</a>
+            <h2 class="visually-hidden">Autoren</h2>
+            <ul class="list-inline mb-4">
+              @for (author of b.authors; track $index) {
+                <li class="list-inline-item badge rounded-pill bg-primary-subtle text-primary-emphasis fs-6 mb-1">
+                  {{ author }}
+                </li>
+              }
+            </ul>
+
+            <h2 class="h5">Beschreibung</h2>
+            <p class="lead text-body-secondary border-start border-primary border-3 ps-3 mb-4">
+              {{ b.description }}
+            </p>
+
+            <h2 class="visually-hidden">Eckdaten</h2>
+            <dl class="row g-3 mb-0">
+              <div class="col-sm-6 col-xl-4">
+                <div class="p-3 bg-body-tertiary rounded h-100">
+                  <dt class="small text-uppercase text-body-secondary">Bewertung</dt>
+                  <dd class="mb-0 fs-5"><app-rating-display [rating]="b.rating" /></dd>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-4">
+                <div class="p-3 bg-body-tertiary rounded h-100">
+                  <dt class="small text-uppercase text-body-secondary">Preis</dt>
+                  <dd class="mb-0 fs-5 fw-semibold">{{ b.price | currency: 'EUR' }}</dd>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-4">
+                <div class="p-3 bg-body-tertiary rounded h-100">
+                  <dt class="small text-uppercase text-body-secondary">ISBN</dt>
+                  <dd class="mb-0 fs-5 font-monospace">{{ b.isbn }}</dd>
+                </div>
+              </div>
+            </dl>
+          </div>
+
+          <div class="card-footer bg-body-tertiary d-flex flex-wrap gap-2 px-4 py-3">
+            <a class="btn btn-primary" [routerLink]="['/books', 'dashboard']">← Zurück zum Dashboard</a>
+            <a class="btn btn-outline-primary" [routerLink]="['/books', 'details', '9783988890641']">Zum Angular-Buch</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  }
+</main>
