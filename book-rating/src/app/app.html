@@ -1,11 +1,31 @@
-<main class="container">
-  <h1>Book Rating</h1>
+<header class="navbar navbar-expand-sm navbar-dark bg-primary bg-gradient shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" [routerLink]="['/books', 'dashboard']">
+      <span aria-hidden="true">📚</span> Book Rating
+    </a>
 
-  <nav>
-    <a [routerLink]="['/books', 'dashboard']" class="me-2" routerLinkActive="active">Dashboard</a>
-    <a [routerLink]="['/books', 'create']" routerLinkActive="active">Buch erstellen</a>
-  </nav>
+    <button class="navbar-toggler" type="button"
+      aria-controls="main-nav" aria-expanded="false" aria-label="Navigation umschalten"
+      (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()">
+      <span class="navbar-toggler-icon"></span>
+    </button>
 
+    <nav id="main-nav" class="navbar-collapse collapse" [class.show]="menuOpen()" aria-label="Hauptnavigation">
+      <ul class="navbar-nav ms-auto gap-sm-2">
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/books', 'dashboard']" routerLinkActive="active"
+            ariaCurrentWhenActive="page" (click)="menuOpen.set(false)">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/books', 'create']" routerLinkActive="active"
+            ariaCurrentWhenActive="page" (click)="menuOpen.set(false)">Buch erstellen</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container py-4">
   <!--<app-counter />-->
   <!-- hier setzt der Router die geroutete Komponente ein -->
   <router-outlet />

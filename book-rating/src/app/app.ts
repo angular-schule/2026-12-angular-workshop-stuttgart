@@ -10,5 +10,6 @@ import { Counter } from './counter/counter';
   templateUrl: './app.html',
 })
 export class App {
+  protected readonly menuOpen = signal(false);
   protected readonly title = signal('book-rating');
 }
