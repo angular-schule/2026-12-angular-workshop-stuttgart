@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 
 @Component({
   imports: [DatePipe],
@@ -10,9 +10,18 @@ import { Component, signal } from '@angular/core';
 export class DateTimeDisplay {
   protected readonly currentDate = signal(Date.now());
 
+  #destroyRef = inject(DestroyRef);
+
   constructor() {
-    setInterval(() => {
-      this.currentDate.set(Date.now())
+    const myInterval = setInterval(() => {
+      this.currentDate.set(Date.now());
+      console.log(this.currentDate());
     }, 1000);
+
+    // beim Beenden der Komponente: Intervall beenden
+    this.#destroyRef.onDestroy(() => {
+      console.log('DESTROY');
+      clearInterval(myInterval);
+    })
   }
 }
