@@ -1,27 +1,35 @@
 <form>
     <div class="form-group">
         <label for="isbnInput">ISBN</label>
-        <input type="text" class="form-control" id="isbnInput" placeholder="z. B. 1234567890">
+        <input type="text" class="form-control" id="isbnInput"
+            placeholder="z. B. 1234567890" [formField]="bookForm.isbn"
+            [class.invalid]="bookForm.isbn().invalid() && bookForm.isbn().touched()">
+
+        <p>Value: {{ bookForm.isbn().value() }}</p>
+        <p>Valid: {{ bookForm.isbn().valid() }}</p>
+        <p>Touched: {{ bookForm.isbn().touched() }}</p>
     </div>
     <div class="form-group">
         <label for="titleInput">Title</label>
-        <input type="text" class="form-control" id="titleInput" placeholder="z. B. Angular">
+        <input type="text" class="form-control" id="titleInput" placeholder="z. B. Angular" [formField]="bookForm.title">
     </div>
     <div class="form-group">
         <label for="descriptionInput">Description</label>
-        <textarea class="form-control" id="descriptionInput" placeholder="z. B. Eine Einführung in Angular"></textarea>
+        <textarea class="form-control" id="descriptionInput" placeholder="z. B. Eine Einführung in Angular" [formField]="bookForm.description"></textarea>
     </div>
     <div class="form-group">
         <label for="priceInput">Price</label>
-        <input type="number" class="form-control" id="priceInput" placeholder="z. B. 39.90" step="0.01">
+        <input type="number" class="form-control" id="priceInput" placeholder="z. B. 39.90" step="0.01" [formField]="bookForm.price">
     </div>
     <div class="form-group">
         <label for="ratingInput">Rating</label>
-        <input type="number" class="form-control" id="ratingInput" placeholder="z. B. 5">
+        <input type="number" class="form-control" id="ratingInput" placeholder="z. B. 5" [formField]="bookForm.rating">
     </div>
     <div class="form-group">
         <label for="firstThumbnailUrlInput">Thumbnail URL</label>
-        <input type="url" class="form-control" id="firstThumbnailUrlInput" placeholder="z. B. https://example.com/cover.png">
+        <input type="url" class="form-control" id="firstThumbnailUrlInput" placeholder="z. B. https://example.com/cover.png" [formField]="bookForm.firstThumbnailUrl">
     </div>
     <button type="submit" class="btn btn-primary">Submit</button>
 </form>
+
+<pre>{{ bookFormData() | json }}</pre>

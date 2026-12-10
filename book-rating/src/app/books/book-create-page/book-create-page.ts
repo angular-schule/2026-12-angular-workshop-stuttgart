@@ -1,9 +1,46 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { Book } from '../shared/book';
+import { form, FormField, FormRoot, max, maxLength, min, minLength, required } from '@angular/forms/signals';
+import { JsonPipe } from '@angular/common';
 
 @Component({
-  imports: [],
+  imports: [FormField, FormRoot, JsonPipe],
   selector: 'app-book-create-page',
   styleUrl: './book-create-page.scss',
   templateUrl: './book-create-page.html',
 })
-export class BookCreatePage {}
+export class BookCreatePage {
+  // Datenmodell
+  protected readonly bookFormData = signal<Book>({
+    isbn: '',
+    title: '',
+    description: '',
+    rating: 1,
+    price: 0,
+    authors: [],
+    firstThumbnailUrl: '',
+
+  });
+
+  // Formularmodell
+  // FieldTree: Navigation durch den Formularbaum
+  protected readonly bookForm = form(
+    this.bookFormData,
+    // Schema
+    (path) => {
+      required(path.isbn);
+      minLength(path.isbn, 10);
+      maxLength(path.isbn, 10);
+
+      required(path.title);
+      maxLength(path.title, 50);
+
+      required(path.rating);
+      min(path.rating, 1);
+      max(path.rating, 5);
+
+      required(path.price);
+      min(path.price, 0);
+    }
+  );
+}
