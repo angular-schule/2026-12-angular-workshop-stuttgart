@@ -1,5 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { filter, interval, map, take } from 'rxjs';
 
 @Component({
   imports: [DatePipe],
@@ -13,6 +15,17 @@ export class DateTimeDisplay {
   #destroyRef = inject(DestroyRef);
 
   constructor() {
+    interval(1000).pipe(
+      map(e => e * 3),
+      // filter(e => e % 2 === 0),
+      // take(5)
+      takeUntilDestroyed()
+    ).subscribe({
+      next: e => console.log(e),
+      complete: () => console.log('COMPLETE')
+    });
+
+
     const myInterval = setInterval(() => {
       this.currentDate.set(Date.now());
       console.log(this.currentDate());
