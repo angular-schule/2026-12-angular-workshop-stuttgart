@@ -2,8 +2,7 @@
     <div class="form-group">
         <label for="isbnInput">ISBN</label>
         <input type="text" class="form-control" id="isbnInput"
-            placeholder="z. B. 1234567890" [formField]="bookForm.isbn"
-            [class.invalid]="bookForm.isbn().invalid() && bookForm.isbn().touched()">
+            placeholder="z. B. 1234567890" [formField]="bookForm.isbn">
 
         <p>Value: {{ bookForm.isbn().value() }}</p>
         <p>Valid: {{ bookForm.isbn().valid() }}</p>
