@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Book } from '../shared/book';
-import { apply, applyEach, form, FormField, FormRoot, max, maxLength, min, minLength, provideSignalFormsConfig, required, schema, validate } from '@angular/forms/signals';
+import { apply, applyEach, form, FormField, FormRoot, max, maxLength, min, minLength, pattern, provideSignalFormsConfig, required, schema, validate } from '@angular/forms/signals';
 import { JsonPipe } from '@angular/common';
 import { BookStore } from '../shared/book-store';
 import { firstValueFrom } from 'rxjs';
@@ -10,6 +10,7 @@ const isbnSchema = schema<string>(path => {
   required(path, { message: 'Die ISBN muss angegeben werden.' });
   minLength(path, 10, { message: 'Die ISBN muss mindestens 10 Zeichen lang sein.' });
   maxLength(path, 10, { message: 'Die ISBN darf höchstens 10 Zeichen lang sein.' });
+  pattern(path, /^\d*$/, { message: 'Die ISBN muss aus Zahlen bestehen.' })
 
   // Eigener Validator
   validate(path, (ctx) => {
