@@ -1,9 +1,18 @@
-<form>
+<form [formRoot]="bookForm">
     <div class="form-group">
         <label for="isbnInput">ISBN</label>
         <input type="text" class="form-control" id="isbnInput"
             placeholder="z. B. 1234567890" [formField]="bookForm.isbn">
 
+        @if (bookForm.isbn().invalid() && bookForm.isbn().touched()) {
+            <div class="feedback-error">
+                @for (e of bookForm.isbn().errors(); track e.kind) {
+                    <p>{{ e.message }}</p>
+                }
+            </div>
+        }
+
+        <p>Errors: {{ bookForm.isbn().errors() | json }}</p>
         <p>Value: {{ bookForm.isbn().value() }}</p>
         <p>Valid: {{ bookForm.isbn().valid() }}</p>
         <p>Touched: {{ bookForm.isbn().touched() }}</p>
@@ -28,6 +37,17 @@
         <label for="firstThumbnailUrlInput">Thumbnail URL</label>
         <input type="url" class="form-control" id="firstThumbnailUrlInput" placeholder="z. B. https://example.com/cover.png" [formField]="bookForm.firstThumbnailUrl">
     </div>
+
+    <div class="form-group">
+        <label>Authors</label>
+        <button type="button" class="btn btn-yellow" (click)="addAuthorField()">+ Author</button>
+        <button type="button" class="btn btn-yellow" (click)="removeLastAuthorField()">- Author</button>
+
+        @for (a of bookForm.authors; track a) {
+            <input type="text" class="form-control" [formField]="a">
+        }
+    </div>
+
     <button type="submit" class="btn btn-primary">Submit</button>
 </form>
 
